@@ -13,8 +13,13 @@ _REALTIME_KEYWORDS = (
     "latest", "news", "headline", "headlines", "current", "currently",
     "today's", "right now", "who won", "winner", "score", "price",
     "stock", "bitcoin", "crypto", "exchange rate", "released", "release",
-    "version", "2026", "recent", "recently", "happening", "trending",
-    "update", "updates", "live",
+    "version", "2025", "2026", "2027", "recent", "recently", "happening",
+    "trending", "update", "updates", "live", "launch", "launched",
+    "schedule", "box office", "election", "ceo", "president", "upcoming",
+)
+_REALTIME_PHRASE_PATTERN = re.compile(
+    r"\b(when\s+(is|does|will|did)|coming\s+out|release\s+date|exact\s+date|who\s+is\s+the)\b",
+    re.IGNORECASE,
 )
 _DATE_ONLY_PATTERN = re.compile(
     r"^\s*(what('?s| is)\s+(today'?s?\s+date|the\s+date|the\s+time|time)|today'?s?\s+date)\s*[?.!]*$",
@@ -49,6 +54,8 @@ def needs_live_web_search(query: str) -> bool:
     q = query.strip()
     if not q or _DATE_ONLY_PATTERN.match(q):
         return False
+    if _REALTIME_PHRASE_PATTERN.search(q):
+        return True
     q_lower = q.lower()
     if any(re.search(r"\b" + re.escape(kw) + r"\b", q_lower) for kw in _WEATHER_KEYWORDS + _REALTIME_KEYWORDS):
         return True
