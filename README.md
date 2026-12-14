@@ -4,6 +4,15 @@ CareerMatch AI is a full-stack GenAI SaaS application designed to help job seeke
 
 ---
 
+## Live Deployments
+
+- **Frontend (Vercel)**: [https://careermatch-mu.vercel.app](https://careermatch-mu.vercel.app)
+- **Backend API (Render)**: [https://careermatch-api-vz8f.onrender.com](https://careermatch-api-vz8f.onrender.com)
+  - **Health Check**: [https://careermatch-api-vz8f.onrender.com/health](https://careermatch-api-vz8f.onrender.com/health)
+  - **API Docs (Swagger)**: [https://careermatch-api-vz8f.onrender.com/docs](https://careermatch-api-vz8f.onrender.com/docs)
+
+---
+
 ## Current Status: Phase 11 — Security & Polish Completed
 
 The application features complete end-to-end functionality across all core modules:
@@ -66,8 +75,8 @@ career-match-ai/
 ```
 
 > **Deployment Target**:
-> - Frontend → Vercel
-> - Backend → Render / Railway
+> - Frontend → Vercel ([https://careermatch-mu.vercel.app](https://careermatch-mu.vercel.app))
+> - Backend → Render ([https://careermatch-api-vz8f.onrender.com](https://careermatch-api-vz8f.onrender.com))
 > - Database → Neon PostgreSQL
 > - LLM Provider → Google Gemini API
 >
