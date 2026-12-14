@@ -45,7 +45,7 @@ def health_check():
         "status": "healthy",
         "app": settings.PROJECT_NAME,
         "version": settings.VERSION,
-        "environment": "development"
+        "database": engine.dialect.name,
     }
 
 @app.get("/")

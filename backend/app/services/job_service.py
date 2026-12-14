@@ -24,9 +24,9 @@ def _extract_requirements_with_gemini(description: str) -> JobRequirements:
     from langchain_core.prompts import PromptTemplate
 
     llm = ChatGoogleGenerativeAI(
-        model="gemini-3.6-flash",
+        model="gemini-3.5-flash-lite",
         google_api_key=settings.GEMINI_API_KEY,
-        temperature=0.1
+        max_retries=1,
     )
 
     prompt_text = """You are an expert technical recruiter. Analyze the following job description and extract structured requirements into a strictly valid JSON object matching the schema below.
