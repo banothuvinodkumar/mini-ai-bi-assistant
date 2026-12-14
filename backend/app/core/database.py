@@ -3,8 +3,12 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 from app.core.config import settings
 
 db_url = (settings.DATABASE_URL or "").strip().strip('"').strip("'")
+if db_url.startswith("DATABASE_URL="):
+    db_url = db_url.split("=", 1)[1].strip().strip('"').strip("'")
 if db_url.startswith("postgres://"):
-    db_url = db_url.replace("postgres://", "postgresql://", 1)
+    db_url = db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif db_url.startswith("postgresql://"):
+    db_url = db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 # Robust fallback if psycopg2 isn't installed in the environment yet
 if db_url and not db_url.startswith("sqlite"):
