@@ -6,6 +6,7 @@ from app.core.config import settings
 from app.core.database import engine, Base
 from app.api.v1.api import api_router
 from app.models import User, Resume, Job, Analysis, Application, ChatMessageModel  # Ensures models are registered with Base
+from app.services.assistant_service import _has_valid_gemini_key
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -46,6 +47,7 @@ def health_check():
         "app": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "database": engine.dialect.name,
+        "gemini_configured": _has_valid_gemini_key(),
     }
 
 @app.get("/")

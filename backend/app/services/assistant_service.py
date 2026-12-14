@@ -42,12 +42,16 @@ def _resolve_effective_mode(query: str, requested_mode: str) -> str:
     return "general"
 
 
+def _get_clean_gemini_key() -> str:
+    raw = (settings.GEMINI_API_KEY or "").strip().strip('"').strip("'")
+    if raw.startswith("GEMINI_API_KEY="):
+        raw = raw.split("=", 1)[1].strip().strip('"').strip("'")
+    return raw
+
+
 def _has_valid_gemini_key() -> bool:
-    return bool(
-        settings.GEMINI_API_KEY
-        and len(settings.GEMINI_API_KEY.strip()) > 10
-        and not settings.GEMINI_API_KEY.startswith("your_")
-    )
+    key = _get_clean_gemini_key()
+    return bool(key and len(key) > 10 and not key.startswith("your_"))
 
 
 def _build_context(
@@ -141,7 +145,7 @@ def _build_gemini_chain(
 
     llm = ChatGoogleGenerativeAI(
         model="gemini-3.5-flash-lite",
-        google_api_key=settings.GEMINI_API_KEY,
+        google_api_key=_get_clean_gemini_key(),
         max_retries=1,
     )
 
@@ -225,7 +229,7 @@ def generate_assistant_response(db: Session, user_id: int, request: AssistantCha
                 request.query, request.messages, resume_context_str, job_context_str, effective_mode, web_context_str
             )
         except Exception as e:
-            print(f"[Assistant] Gemini API call failed: {e}. Using rule-assisted response generator.")
+            print(f"[Assistant] Gemini API call failed: {type(e).__name__}: {e}", flush=True)
             answer = _generate_fallback(request.query, resume_context_str, job_context_str, effective_mode)
     else:
         answer = _generate_fallback(request.query, resume_context_str, job_context_str, effective_mode)
@@ -274,7 +278,7 @@ async def stream_assistant_events(
                     full_answer_parts.append(text)
                     yield f"event: message\ndata: {json.dumps({'text': text})}\n\n"
         except Exception as e:
-            print(f"[Assistant] Gemini streaming failed: {e}. Using rule-assisted response generator.")
+            print(f"[Assistant] Gemini streaming failed: {type(e).__name__}: {e}", flush=True)
 
     if not streamed_from_gemini:
         fallback_text = _generate_fallback(request.query, resume_context_str, job_context_str, effective_mode)
